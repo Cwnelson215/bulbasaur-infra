@@ -1,0 +1,5 @@
+*.kubeconfig
+.kube/
+.DS_Store
+*.swp
+*.swo
