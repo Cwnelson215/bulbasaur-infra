@@ -12,9 +12,17 @@ Kubernetes manifests for the self-hosted k3s cluster on `bulbasaur`. Sibling to 
 ```bash
 kubectl apply -f platform/platform-pg.yaml
 kubectl apply -f ci/github-deployer.yaml
+
+# TLS issuer (needs the Cloudflare API token Secret first — not in repo):
+kubectl create secret generic cloudflare-api-token \
+  --namespace cert-manager \
+  --from-literal=api-token='<CLOUDFLARE_API_TOKEN>'
+kubectl apply -f platform/letsencrypt-clusterissuer.yaml
 ```
 
-These manifests are idempotent — re-applying is safe.
+These manifests are idempotent — re-applying is safe. The Cloudflare token (scoped to
+cwnel.com: Zone:DNS:Edit + Zone:Zone:Read) is created imperatively and never committed;
+`platform/cloudflare-api-token.secret.example.yaml` is a template only.
 
 ## Cluster details
 

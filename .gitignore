@@ -3,3 +3,6 @@
 .DS_Store
 *.swp
 *.swo
+
+# Real secret manifests (keep *.secret.example.yaml templates, ignore filled-in ones)
+*.secret.yaml
